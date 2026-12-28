@@ -12,6 +12,7 @@ import org.jackhuang.hmcl.addon.mod.ModManager;
 import org.jackhuang.hmcl.util.Immutable;
 import org.jackhuang.hmcl.util.gson.JsonUtils;
 import org.jackhuang.hmcl.util.tree.ZipFileTree;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
 import java.lang.reflect.Type;
@@ -27,7 +28,9 @@ public final class FabricModMetadata {
     private final String name;
     private final String version;
     private final String description;
-    private final String icon;
+    /// Path of the mod icon, or `null` if the mod has none.
+    @JsonAdapter(ModIconDeserializer.class)
+    private final @Nullable String icon;
     private final List<FabricModAuthor> authors;
     private final Map<String, String> contact;
 
@@ -35,7 +38,7 @@ public final class FabricModMetadata {
         this("", "", "", "", "", Collections.emptyList(), Collections.emptyMap());
     }
 
-    public FabricModMetadata(String id, String name, String version, String icon, String description, List<FabricModAuthor> authors, Map<String, String> contact) {
+    public FabricModMetadata(String id, String name, String version, @Nullable String icon, String description, List<FabricModAuthor> authors, Map<String, String> contact) {
         this.id = id;
         this.name = name;
         this.version = version;
